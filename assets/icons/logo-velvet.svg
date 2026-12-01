@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 54" width="245" height="54" role="img" aria-label="Velvet Secret Boutique Íntima">
+  <defs>
+    <linearGradient id="velvetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="44" height="44" rx="12" fill="url(#velvetGrad)" stroke="#D4AF37" stroke-width="1.5"/>
+  <path d="M16 18l8 18 8-18h-4.2L24 27.5 20.2 18H16z" fill="#FFFFFF"/>
+  <circle cx="24" cy="14" r="2.2" fill="#D4AF37"/>
+  <text x="58" y="30" font-family="Georgia, 'Playfair Display', serif" font-size="22" font-weight="700" letter-spacing="1.2" fill="#FFFFFF">VELVET <tspan fill="#F43F5E">SECRET</tspan></text>
+  <text x="59" y="44" font-family="Arial, 'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" letter-spacing="3" fill="#D4AF37">BIENESTAR &amp; BOUTIQUE +18</text>
+</svg>

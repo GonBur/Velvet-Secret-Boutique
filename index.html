@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Velvet Secret | Boutique Íntima, Bienestar Sexual y Envíos 100% Discretos</title>
+  <meta name="description" content="Tienda boutique de bienestar íntimo en Perú. Marcas originales como Womanizer, Satisfyer, We-Vibe, LELO, Lovense, Durex, Sliquid, Shunga, TENGA y Fleshlight con empaque 100% discreto.">
+  <meta name="keywords" content="sexshop Perú, boutique íntima, bienestar sexual, Womanizer, Satisfyer Pro 2, We-Vibe, LELO, Lovense Lush 3, Durex Naturals, Sliquid, Shunga, TENGA, Fleshlight">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ejemplo-velvetsecret.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Velvet Secret Boutique">
+  <meta property="og:title" content="Velvet Secret | Boutique Íntima & Bienestar +18">
+  <meta property="og:description" content="28 productos reales de marcas internacionales certificadas y envíos 100% discretos sin marcas externas.">
+  <meta property="og:image" content="assets/img/hero-boutique.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo-velvet.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Velvet Secret Boutique Íntima",
+    "description": "Tienda especializada en bienestar íntimo, cosmética sensorial y lencería con envíos 100% discretos en Perú.",
+    "currenciesAccepted": "PEN",
+    "telephone": "+51-977-555-420"
+  }
+  </script>
+</head>
+<body>
+  <!-- Modal Verificación Mayoría de Edad +18 -->
+  <div id="ageGateOverlay" class="age-gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate-box shadow-lg">
+      <span class="badge bg-danger rounded-pill px-3 py-2 mb-3">SOLO ADULTOS +18</span>
+      <h2 id="ageGateTitle" class="h3 text-white mb-2">Bienvenido a Velvet Secret</h2>
+      <p class="small text-secondary mb-4">
+        Este sitio comercializa artículos de bienestar íntimo y productos para adultos. Confirma que tienes <strong>18 años o más</strong> para ingresar al catálogo.
+      </p>
+      <div class="d-grid gap-2">
+        <button type="button" id="confirmAgeBtn" class="btn btn-velvet-primary btn-shine py-3" onclick="if(window.enterBoutiqueStore){window.enterBoutiqueStore();}else{var g=document.getElementById('ageGateOverlay');if(g){g.style.display='none';g.classList.add('is-hidden');}}">
+          Sí, tengo +18 años — Entrar a la Tienda
+        </button>
+        <a href="https://www.google.com" class="btn btn-outline-secondary rounded-pill py-2 small">
+          Salir del sitio
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra Superior Discreción -->
+  <div class="discretion-topbar py-2">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><i class="bi bi-box-seam-fill text-gold me-1"></i> <strong>Envío 100% Discreto:</strong> Caja neutra sellada sin logos ni descripción del contenido</span>
+      <span class="d-none d-md-inline"><i class="bi bi-truck text-crimson me-1"></i> Envío GRATIS en compras mayores a S/ 180.00</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky-top boutique-navbar">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio">
+          <img src="assets/icons/logo-velvet.svg" alt="Velvet Secret Boutique" width="205" height="45">
+        </a>
+
+        <button class="navbar-toggler border-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarVelvet" aria-controls="navbarVelvet" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarVelvet">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo (28)</a></li>
+            <li class="nav-item"><a class="nav-link" href="#discrecion">Envío Discreto</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">Preguntas</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-outline-light rounded-pill position-relative px-3 py-2" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+              <i class="bi bi-bag-heart me-1 text-crimson"></i> Bolsa
+              <span id="cartCountBadge" class="badge bg-danger rounded-pill ms-1">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero-boutique">
+      <img src="assets/img/hero-boutique.webp" alt="Colección Velvet Secret Boutique" class="hero-bg-media" width="1400" height="750">
+      <div class="hero-gradient-overlay"></div>
+      <div class="gb-velvet-aura gb-velvet-aura--crimson" aria-hidden="true"></div>
+      <div class="gb-velvet-aura gb-velvet-aura--gold" aria-hidden="true"></div>
+
+      <div class="container position-relative z-2 py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <span class="eyebrow-pill mb-3 hero-stagger" style="--stagger-delay: 80ms;">
+              <i class="bi bi-shield-lock-fill"></i> PRIVACIDAD ABSOLUTA • MARCAS ORIGINALES CERTIFICADAS
+            </span>
+            <h1 class="display-4 fw-bold text-white mb-3 hero-stagger" style="--stagger-delay: 180ms;">
+              Explora el placer y el <span class="text-crimson">bienestar íntimo</span> con total elegancia
+            </h1>
+            <p class="lead text-light opacity-85 mb-4 hero-stagger" style="--stagger-delay: 280ms;">
+              Catálogo oficial con marcas líderes mundiales: <strong>Womanizer, Satisfyer, LELO, Lovense, We-Vibe, TENGA, Fleshlight, Durex, Sliquid y Shunga</strong>. Empaque 100% neutro sin logos.
+            </p>
+            <div class="d-flex flex-wrap gap-3 hero-stagger" style="--stagger-delay: 380ms;">
+              <a href="#catalogo" class="btn btn-velvet-primary btn-shine hero-cta-pulse btn-lg px-4 py-3" data-magnetic>
+                Explorar Catálogo Completo
+              </a>
+              <a href="https://wa.me/51977555420?text=Hola%20Velvet%20Secret%2C%20quisiera%20asesor%C3%ADa%20discreta%20sobre%20sus%20productos." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3" data-magnetic>
+                <i class="bi bi-whatsapp text-success me-2"></i> Asesoría Discreta
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUCTOS REALES -->
+    <section id="catalogo" class="py-5">
+      <div class="container py-4">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-reveal>
+          <div>
+            <span class="brand-tag d-block mb-1">COLECCIÓN OFICIAL CERTIFICADA</span>
+            <h2 class="h1 text-white mb-1">Catálogo de Productos Reales</h2>
+            <p id="catalogResultsCount" class="small text-secondary mb-0">Mostrando 28 productos originales con fotografía real</p>
+          </div>
+
+          <div style="min-width: 290px;">
+            <label for="catalogSearchInput" class="visually-hidden">Buscar producto o marca</label>
+            <div class="input-group">
+              <span class="input-group-text bg-card-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+              <input type="search" id="catalogSearchInput" class="form-control bg-card-dark border-secondary text-white" placeholder="Buscar Satisfyer, Lovense, LELO, Durex...">
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="category-chip active" data-category="all">Todos (28)</button>
+          <button type="button" class="category-chip" data-category="bienestar-femenino">Bienestar Femenino (7)</button>
+          <button type="button" class="category-chip" data-category="parejas">Para Parejas (3)</button>
+          <button type="button" class="category-chip" data-category="bienestar-masculino">Bienestar Masculino (6)</button>
+          <button type="button" class="category-chip" data-category="lubricantes">Lubricantes y Aceites (5)</button>
+          <button type="button" class="category-chip" data-category="lenceria">Lencería (7)</button>
+        </div>
+
+        <div class="row g-4" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- GARANTÍA DE DISCRECIÓN Y SEGURIDAD -->
+    <section id="discrecion" class="py-5 bg-surface border-top border-bottom border-secondary border-opacity-25">
+      <div class="container py-3">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-reveal>
+          <span class="brand-tag d-block mb-1">COMPROMISO VELVET SECRET</span>
+          <h2 class="h2 text-white">Tu Privacidad es Nuestra Prioridad</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="trust-pillar" data-reveal data-reveal-dir="up">
+              <div class="trust-icon-box mb-3"><i class="bi bi-box-seam"></i></div>
+              <h3 class="h5 text-white">Empaque 100% Neutro</h3>
+              <p class="small text-secondary mb-0">
+                Todos los envíos viajan en cajas de cartón selladas sin logotipos comerciales, sin nombres sugestivos y remitente genérico.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="trust-pillar" data-reveal data-reveal-dir="up" data-reveal-delay="120">
+              <div class="trust-icon-box mb-3"><i class="bi bi-patch-check"></i></div>
+              <h3 class="h5 text-white">Silicona Médica Original</h3>
+              <p class="small text-secondary mb-0">
+                Solo trabajamos con marcas originales libres de ftalatos, látex y materiales tóxicos, con sellos de fábrica intactos.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="trust-pillar" data-reveal data-reveal-dir="up" data-reveal-delay="240">
+              <div class="trust-icon-box mb-3"><i class="bi bi-whatsapp"></i></div>
+              <h3 class="h5 text-white">Pedido Directo sin Registros</h3>
+              <p class="small text-secondary mb-0">
+                No almacenamos tus datos personales en bases de datos públicas. Arma tu bolsa y coordina el envío directo por WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="faq" class="py-5">
+      <div class="container py-3">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="text-center mb-4" data-reveal>
+              <span class="brand-tag">DUDAS FRECUENTES</span>
+              <h2 class="h2 text-white">Preguntas sobre Envíos y Garantía</h2>
+            </div>
+
+            <div class="accordion" id="faqBoutique" data-reveal>
+              <div class="accordion-item bg-card-dark border-secondary text-white">
+                <h3 class="accordion-header">
+                  <button class="accordion-button bg-card-dark text-white fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                    ¿El repartidor sabe qué contiene mi paquete?
+                  </button>
+                </h3>
+                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqBoutique">
+                  <div class="accordion-body text-secondary small">
+                    No. El paquete se entrega completamente sellado en caja neutra y en la guía de envío figura únicamente como "Paquetería / Artículos personales".
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item bg-card-dark border-secondary text-white">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed bg-card-dark text-white fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                    ¿Qué métodos de pago aceptan?
+                  </button>
+                </h3>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqBoutique">
+                  <div class="accordion-body text-secondary small">
+                    Aceptamos Yape, Plin, transferencias bancarias (BCP, Interbank, BBVA) y pago contra entrega en zonas seleccionadas. Todo se coordina de forma segura en tu chat de WhatsApp.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface border-top border-secondary border-opacity-25 py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary gap-2">
+      <span>&copy; <span id="currentYear">2026</span> Velvet Secret Boutique Íntima (+18). Todos los derechos reservados.</span>
+      <span>28 Productos Reales en JSON • Sin base de datos • Envíos 100% discretos</span>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a href="https://wa.me/51977555420?text=Hola%20Velvet%20Secret%2C%20quisiera%20hacer%20una%20consulta%20discreta." target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Contactar por WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Modal Ficha Técnica de Producto -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-card-dark text-white border border-secondary rounded-4">
+        <div class="modal-header border-secondary border-opacity-25">
+          <span id="modalProductBrand" class="brand-tag">MARCA</span>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+              <img id="modalProductImg" src="assets/img/prod-womanizer.webp" alt="Detalle del producto" class="img-fluid rounded-4 w-100">
+            </div>
+            <div class="col-md-7">
+              <h3 id="modalProductTitle" class="h4 text-white mb-2">Nombre del Producto</h3>
+              <div id="modalProductPrice" class="fs-4 fw-bold text-crimson mb-3">S/ 0.00</div>
+              <p id="modalProductDesc" class="small text-light opacity-85 mb-3"></p>
+              <ul class="list-unstyled small text-secondary d-grid gap-2 mb-4">
+                <li><i class="bi bi-shield-check text-gold me-2"></i><strong>Material:</strong> <span id="modalProductMaterial">—</span></li>
+                <li><i class="bi bi-droplet text-gold me-2"></i><strong>Resistencia:</strong> <span id="modalProductWaterproof">—</span></li>
+                <li><i class="bi bi-award text-gold me-2"></i><strong>Respaldo:</strong> <span id="modalProductWarranty">—</span></li>
+              </ul>
+              <button type="button" id="modalAddToCartBtn" class="btn btn-velvet-primary btn-shine w-100 py-2" data-bs-dismiss="modal">
+                <i class="bi bi-bag-plus me-1"></i> Agregar a mi Bolsa Discreta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Carrito Discreto + Checkout WhatsApp -->
+  <div class="offcanvas offcanvas-end bg-card-dark text-white border-start border-secondary" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+      <h3 class="offcanvas-title h5 fw-bold" id="cartOffcanvasLabel"><i class="bi bi-bag-heart text-crimson me-2"></i>Tu Bolsa Discreta</h3>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto mb-3"></div>
+
+      <div class="border-top border-secondary border-opacity-25 pt-3">
+        <div class="d-flex justify-content-between small text-secondary mb-1">
+          <span>Subtotal:</span>
+          <strong id="cartSubtotal" class="text-white">S/ 0.00</strong>
+        </div>
+        <div class="d-flex justify-content-between small text-secondary mb-2">
+          <span>Envío discreto:</span>
+          <strong id="cartShipping" class="text-white">S/ 0.00</strong>
+        </div>
+        <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+          <span>Total:</span>
+          <span id="cartTotal" class="text-gold">S/ 0.00</span>
+        </div>
+
+        <form id="whatsappCheckoutForm" class="d-grid gap-2">
+          <input type="text" id="orderCustomerName" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="Tu nombre o alias discreto *" required>
+          <input type="text" id="orderDistrict" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="Ciudad / Distrito de entrega *" required>
+          <select id="orderPayment" class="form-select form-select-sm bg-dark border-secondary text-white">
+            <option value="Yape / Plin">Pago con Yape / Plin</option>
+            <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+            <option value="Contra entrega (según zona)">Contra entrega (según zona)</option>
+          </select>
+          <button type="submit" class="btn btn-success fw-bold py-2 mt-1">
+            <i class="bi bi-whatsapp me-2"></i> Finalizar Pedido por WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

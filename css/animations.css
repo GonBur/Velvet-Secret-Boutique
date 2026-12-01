@@ -1,0 +1,577 @@
+/* ==========================================================================
+   VELVET SECRET — SISTEMA DE ANIMACIONES SENSUALES Y DE CONVERSIÓN
+   Optimizado con transform y opacity + soporte estricto prefers-reduced-motion
+   ========================================================================== */
+
+:root {
+  --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-pulse: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-desire: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 240ms;
+  --dur-base: 680ms;
+  --dur-slow: 1050ms;
+}
+
+/* 1. Age Gate (+18) — Entrada cinematográfica y cierre fluido */
+@keyframes ageBoxEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.age-gate-backdrop {
+  transition: opacity 0.45s var(--ease-velvet), visibility 0.45s var(--ease-velvet);
+}
+
+.age-gate-box {
+  animation: ageBoxEnter 0.6s var(--ease-velvet) both;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 42px rgba(225, 29, 72, 0.28) !important;
+}
+
+.age-gate-backdrop.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.age-gate-backdrop.is-closing .age-gate-box {
+  transform: translate3d(0, -16px, 0) scale(0.97);
+  transition: transform 0.38s var(--ease-velvet);
+}
+
+/* 2. Hero Boutique — Zoom ambiental, auras sedosas y latido de pasión */
+@keyframes heroAmbientZoom {
+  0% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes velvetFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes velvetAuraFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.36;
+  }
+  50% {
+    opacity: 0.64;
+  }
+  100% {
+    transform: translate3d(22px, -18px, 0) scale(1.15);
+    opacity: 0.48;
+  }
+}
+
+@keyframes desireHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 28px rgba(225, 29, 72, 0.35);
+  }
+  14% {
+    transform: scale(1.045);
+    box-shadow: 0 14px 36px rgba(225, 29, 72, 0.58);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.03);
+    box-shadow: 0 12px 32px rgba(212, 175, 55, 0.42);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes emberSparkFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--spark-x, 18px), var(--spark-y, -95px), 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.gb-velvet-aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+  z-index: 1;
+  animation: velvetAuraFloat 7s var(--ease-pulse) infinite alternate;
+  will-change: transform, opacity;
+}
+
+.gb-velvet-aura--crimson {
+  width: 390px;
+  height: 390px;
+  top: 6%;
+  left: 3%;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.48) 0%, transparent 70%);
+}
+
+.gb-velvet-aura--gold {
+  width: 330px;
+  height: 330px;
+  bottom: 8%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.34) 0%, transparent 70%);
+  animation-delay: -3.5s;
+}
+
+.gb-desire-sparks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gb-desire-spark {
+  position: absolute;
+  bottom: 12%;
+  width: var(--spark-size, 6px);
+  height: var(--spark-size, 6px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff758f 0%, #e11d48 55%, transparent 100%);
+  box-shadow: 0 0 12px rgba(225, 29, 72, 0.75);
+  opacity: 0;
+  animation: emberSparkFloat var(--spark-dur, 5.5s) var(--ease-velvet) infinite;
+  animation-delay: var(--spark-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.gb-desire-spark--gold {
+  background: radial-gradient(circle, #fff3b0 0%, #d4af37 60%, transparent 100%);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+}
+
+.hero-bg-media {
+  animation: heroAmbientZoom 2.2s var(--ease-velvet) both;
+  will-change: transform;
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: velvetFadeUp var(--dur-base) var(--ease-velvet) forwards;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+.hero-cta-pulse {
+  animation: desireHeartbeat 3.4s var(--ease-pulse) infinite;
+}
+
+.hero-cta-pulse:hover {
+  animation: none;
+  transform: translate3d(0, -3px, 0) scale(1.03);
+}
+
+/* 3. Barra superior de discreción con pulso sutil */
+@keyframes topbarGlow {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.discretion-topbar {
+  animation: topbarGlow 4.5s var(--ease-pulse) infinite;
+}
+
+/* 4. Navbar dinámica al hacer scroll y subrayado carmesí-dorado */
+.boutique-navbar {
+  transition:
+    background-color var(--dur-fast) var(--ease-silk),
+    box-shadow var(--dur-fast) var(--ease-silk),
+    border-color var(--dur-fast) var(--ease-silk);
+}
+
+.boutique-navbar.is-scrolled {
+  background: rgba(11, 9, 20, 0.97);
+  border-bottom-color: rgba(212, 175, 55, 0.34);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62);
+}
+
+.boutique-navbar .nav-link {
+  position: relative;
+}
+
+.boutique-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: linear-gradient(90deg, #E11D48, #D4AF37);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s var(--ease-velvet);
+  border-radius: 2px;
+}
+
+.boutique-navbar .nav-link:hover::after,
+.boutique-navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* 5. Revelado al hacer scroll */
+.vs-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity var(--dur-base) var(--ease-velvet),
+    transform var(--dur-base) var(--ease-velvet);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.vs-reveal[data-reveal-dir="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.vs-reveal[data-reveal-dir="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.vs-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 6. Tarjetas de producto: inclinación sedosa, halo cálido, zoom íntimo y badge pulsante */
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes badgeSeducePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.65);
+  }
+}
+
+.product-card-animated {
+  opacity: 0;
+  animation: cardPopIn 0.55s var(--ease-velvet) forwards;
+  animation-delay: var(--card-delay, 0ms);
+}
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.38s var(--ease-velvet),
+    border-color 0.38s var(--ease-velvet),
+    box-shadow 0.38s var(--ease-velvet);
+}
+
+.product-card:hover {
+  transform: translate3d(0, -8px, 0) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  border-color: rgba(225, 29, 72, 0.55);
+  box-shadow:
+    0 22px 44px -10px rgba(0, 0, 0, 0.72),
+    0 0 30px rgba(225, 29, 72, 0.28);
+}
+
+.product-card .badge {
+  animation: badgeSeducePulse 2.8s var(--ease-pulse) infinite;
+}
+
+/* Borde degradado carmesí-dorado en hover */
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.75), rgba(212, 175, 55, 0.5), transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s var(--ease-velvet);
+  z-index: 3;
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+/* Reflejo satinado diagonal al pasar el cursor */
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.06) 44%,
+    rgba(255, 214, 224, 0.18) 50%,
+    transparent 74%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.8s var(--ease-velvet);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.product-card:hover::after {
+  transform: translateX(140%);
+}
+
+/* Halo cálido de deseo siguiendo el puntero */
+.product-card.has-spotlight {
+  background-image: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(225, 29, 72, 0.18),
+    rgba(212, 175, 55, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-img-wrap img {
+  transition: transform 0.72s var(--ease-velvet), filter 0.45s ease;
+  will-change: transform;
+}
+
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.08);
+  filter: saturate(1.12) contrast(1.04);
+}
+
+.product-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 9, 20, 0.68) 0%, rgba(225, 29, 72, 0.08) 45%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.38s var(--ease-velvet);
+  pointer-events: none;
+}
+
+.product-card:hover .product-img-wrap::after {
+  opacity: 1;
+}
+
+.product-img-wrap .quick-view-btn {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(0.95);
+  transition:
+    transform 0.3s var(--ease-desire),
+    background-color 0.3s var(--ease-velvet),
+    opacity 0.3s var(--ease-velvet);
+  z-index: 4;
+}
+
+.product-card:hover .product-img-wrap .quick-view-btn {
+  opacity: 1;
+  transform: scale(1.12);
+  background-color: var(--accent-crimson);
+  border-color: var(--accent-crimson);
+}
+
+/* 7. Chips de categoría con microinteracción táctil */
+.category-chip {
+  transition:
+    transform 0.24s var(--ease-velvet),
+    background-color 0.25s var(--ease-velvet),
+    border-color 0.25s var(--ease-velvet),
+    color 0.25s var(--ease-velvet),
+    box-shadow 0.25s var(--ease-velvet);
+}
+
+.category-chip:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.category-chip:active {
+  transform: scale(0.96);
+}
+
+.category-chip.active {
+  box-shadow: 0 6px 22px rgba(225, 29, 72, 0.45);
+}
+
+/* 8. Pilares de confianza */
+.trust-pillar {
+  transition:
+    transform 0.38s var(--ease-velvet),
+    border-color 0.38s var(--ease-velvet),
+    box-shadow 0.38s var(--ease-velvet);
+}
+
+.trust-pillar:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: rgba(212, 175, 55, 0.48);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+}
+
+.trust-icon-box {
+  transition: transform 0.38s var(--ease-desire), background-color 0.38s var(--ease-velvet);
+}
+
+.trust-pillar:hover .trust-icon-box {
+  transform: scale(1.12) rotate(-5deg);
+  background: rgba(212, 175, 55, 0.26);
+}
+
+/* 9. Botón brillo satinado (.btn-shine), feedback al agregar y pulso en bolsa */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.44), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s var(--ease-velvet);
+}
+
+.btn-shine:hover::after {
+  left: 135%;
+}
+
+.add-to-cart-btn:hover {
+  box-shadow: 0 8px 24px rgba(225, 29, 72, 0.42);
+}
+
+.btn-velvet-primary:active {
+  transform: scale(0.96) !important;
+}
+
+@keyframes badgeBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.48) rotate(-6deg); background-color: #f43f5e; }
+  75% { transform: scale(0.95) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.badge-bump {
+  animation: badgeBump 0.45s var(--ease-desire);
+}
+
+/* Destello de confirmación al agregar a la bolsa */
+@keyframes addedFlash {
+  0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.75); }
+  100% { box-shadow: 0 0 0 18px rgba(244, 63, 94, 0); }
+}
+
+.btn-added-flash {
+  animation: addedFlash 0.6s ease-out;
+}
+
+/* 10. Modal Ficha Técnica y Offcanvas Bolsa Discreta */
+.modal.fade .modal-dialog {
+  transition: transform 0.36s var(--ease-velvet), opacity 0.32s var(--ease-velvet);
+  transform: translate3d(0, 18px, 0) scale(0.97);
+}
+
+.modal.show .modal-dialog {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes cartItemSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#cartItemsContainer > div {
+  animation: cartItemSlideIn 0.36s var(--ease-velvet) both;
+}
+
+/* 11. Pulso sensual en WhatsApp flotante */
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5), 0 10px 24px rgba(37, 211, 102, 0.38);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 10px 24px rgba(37, 211, 102, 0.38);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 24px rgba(37, 211, 102, 0.38);
+  }
+}
+
+.floating-whatsapp {
+  animation: whatsappPulse 2.8s infinite;
+  transition: transform 0.3s var(--ease-desire);
+}
+
+.floating-whatsapp:hover {
+  animation: none;
+  transform: scale(1.1) translate3d(0, -3px, 0);
+}
+
+/* 12. Respeto estricto a accesibilidad (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-stagger,
+  .vs-reveal,
+  .product-card-animated {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
